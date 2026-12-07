@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Contenedor principal mobile-first (360px - 420px, centrado en escritorio) -->
+  <div class="app-contenedor">
+
+    <!-- =====================================================
+         PANTALLA 1: ESTUDIANTES Y RECIÉN EGRESADOS
+         ===================================================== -->
+    <div id="pantalla-estudiantes" class="pantalla pantalla--activa" role="region" aria-label="Estudiantes y recién egresados">
+      
+      <!-- Encabezado con marca y acceso a Mis datos -->
+      <header class="encabezado">
+        <div class="encabezado__marca">
+          <img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F4C54' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='7' width='20' height='14' rx='2'/%3E%3Cpath d='M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2'/%3E%3C/svg%3E"
+            alt="Ícono de maletín Conecta Empleo"
+            class="icono-img"
+            width="24"
+            height="24">
+          <h1 class="encabezado__titulo">Conecta Empleo</h1>
+        </div>
+        <a href="#mis-datos" class="btn-datos" aria-label="Mis datos personales">
+          <img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F4C54' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E"
+            alt="Candado de privacidad"
+            class="icono-img icono-img--sm"
+            width="18"
+            height="18">
+          <span>Mis datos</span>
+        </a>
+      </header>
+
+      <main class="contenido">
+        <!-- Buscador de empleos -->
+        <section class="bloque-busqueda" aria-label="Buscador de empleos">
+          <label for="buscador-empleos" class="solo-lector">Buscar empleos</label>
+          <div class="campo-busqueda">
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F4C54' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='20' y1='20' x2='16.65' y2='16.65'/%3E%3C/svg%3E"
+              alt="Ícono de lupa"
+              class="icono-img icono-img--sm"
+              width="20"
+              height="20">
+            <input type="search" id="buscador-empleos" class="campo-busqueda__input" placeholder="Buscar empleos...">
+          </div>
+
+          <!-- 3 filtros: Área, Lugar, Sueldo -->
+          <div class="filtros" aria-label="Filtros de búsqueda">
+            <label for="filtro-area" class="solo-lector">Filtrar por área</label>
+            <select id="filtro-area" class="filtro-select">
+              <option value="">Área</option>
+              <option value="ux">Diseño UX</option>
+              <option value="datos">Datos</option>
+              <option value="sistemas">Sistemas</option>
+            </select>
+
+            <label for="filtro-lugar" class="solo-lector">Filtrar por lugar</label>
+            <select id="filtro-lugar" class="filtro-select">
+              <option value="">Lugar</option>
+              <option value="remoto">Remoto</option>
+              <option value="lima">Lima</option>
+            </select>
+
+            <label for="filtro-sueldo" class="solo-lector">Filtrar por sueldo</label>
+            <select id="filtro-sueldo" class="filtro-select">
+              <option value="">Sueldo</option>
+              <option value="1800">Desde S/ 1 800</option>
+              <option value="3500">Desde S/ 3 500</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Tarjeta principal con sugerencia de IA -->
+        <section class="lista-ofertas" aria-label="Ofertas recomendadas">
+          <article class="tarjeta">
+            <span class="etiqueta-ia">Sugerido por IA</span>
+            <p class="motivo-ia">Motivo: coincide con tu perfil en UX y preferencia remota.</p>
+
+            <h2 class="tarjeta__titulo">Analista UX Jr.</h2>
+            <p class="tarjeta__meta">Empresa A · Remoto</p>
+            <p class="tarjeta__sueldo">S/ 3 500 al mes</p>
+            <p class="tarjeta__cierre">Cierra en 3 días</p>
+
+            <button type="button" class="btn-accion">POSTULAR</button>
+
+            <div class="enlaces-secundarios">
+              <a href="#no-interesa" class="enlace-texto">No me interesa</a>
+              <a href="#preferencias" class="enlace-texto">Editar mis preferencias</a>
+            </div>
+          </article>
+
+          <!-- Segunda tarjeta del boceto -->
+          <article class="tarjeta">
+            <h2 class="tarjeta__titulo">Practicante de Datos</h2>
+            <p class="tarjeta__meta">Empresa B · Lima</p>
+            <p class="tarjeta__sueldo">S/ 1 800 al mes</p>
+            <p class="tarjeta__cierre">Cierra en 10 días</p>
+          </article>
+        </section>
+      </main>
+
+      <!-- Menú inferior de 4 ítems -->
+      <footer class="pie-nav">
+        <nav class="menu-inferior menu-inferior--4" aria-label="Navegación principal estudiantes">
+          <button type="button" class="menu-item menu-item--activo" data-ir="pantalla-estudiantes" aria-current="page">
+            <span class="menu-item__icono" aria-hidden="true">🔍</span>
+            <span>Buscar</span>
+          </button>
+          <button type="button" class="menu-item" data-ir="pantalla-profesionales">
+            <span class="menu-item__icono" aria-hidden="true">📑</span>
+            <span>Comparar</span>
+          </button>
+          <button type="button" class="menu-item" data-ir="pantalla-accesible">
+            <span class="menu-item__icono" aria-hidden="true">📋</span>
+            <span>Postulaciones</span>
+          </button>
+          <button type="button" class="menu-item" data-ir="pantalla-accesible">
+            <span class="menu-item__icono" aria-hidden="true">👤</span>
+            <span>Perfil</span>
+          </button>
+        </nav>
+      </footer>
+    </div>
+
+    <!-- =====================================================
+         PANTALLA 2: PROFESIONALES
+         ===================================================== -->
+    <div id="pantalla-profesionales" class="pantalla" role="region" aria-label="Comparar ofertas para profesionales" hidden>
+      
+      <header class="encabezado">
+        <h1 class="encabezado__titulo">Comparar ofertas</h1>
+        <a href="#mis-datos" class="btn-datos" aria-label="Mis datos personales">
+          <img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F4C54' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E"
+            alt="Candado de privacidad"
+            class="icono-img icono-img--sm"
+            width="18"
+            height="18">
+          <span>Mis datos</span>
+        </a>
+      </header>
+
+      <main class="contenido">
+        <!-- Tabla comparativa de 3 ofertas -->
+        <section class="seccion" aria-labelledby="titulo-tabla">
+          <h2 id="titulo-tabla" class="solo-lector">Tabla comparativa de 3 ofertas</h2>
+          <div class="tabla-envoltorio" tabindex="0" aria-label="Tabla desplazable de ofertas">
+            <table class="tabla-comparativa">
+              <thead>
+                <tr>
+                  <th scope="col">Criterio</th>
+                  <th scope="col">Oferta A</th>
+                  <th scope="col">Oferta B</th>
+                  <th scope="col">Oferta C</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Sueldo</th>
+                  <td>S/ 3 500</td>
+                  <td>S/ 4 200</td>
+                  <td>S/ 5 000</td>
+                </tr>
+                <tr>
+                  <th scope="row">Modalidad</th>
+                  <td>Remoto</td>
+                  <td>Híbrido</td>
+                  <td>Presencial</td>
+                </tr>
+                <tr>
+                  <th scope="row">Lugar</th>
+                  <td>Lima</td>
+                  <td>S. Isidro</td>
+                  <td>Surco</td>
+                </tr>
+                <tr>
+                  <th scope="row">Beneficios</th>
+                  <td>Seguro</td>
+                  <td>Bonos</td>
+                  <td>Seguro</td>
+                </tr>
+                <tr>
+                  <th scope="row">Crecimiento</th>
+                  <td>Medio</td>
+                  <td>Alto</td>
+                  <td>Alto</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Verificador de requisitos con ✓ y ✗ -->
+        <section class="seccion" aria-labelledby="titulo-requisitos">
+          <h2 id="titulo-requisitos" class="subtitulo">Verificador de requisitos</h2>
+          <ul class="lista-requisitos">
+            <li class="requisito-item">
+              <span class="estado-icono" aria-label="Cumple">✓</span>
+              <span><strong>Oferta A:</strong> Cumple todo</span>
+            </li>
+            <li class="requisito-item">
+              <span class="estado-icono" aria-label="No cumple">✗</span>
+              <span><strong>Oferta B:</strong> Falta inglés B2</span>
+            </li>
+            <li class="requisito-item">
+              <span class="estado-icono" aria-label="Cumple">✓</span>
+              <span><strong>Oferta C:</strong> Cumple 4 de 5</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Tarjeta Sugerido por IA con porcentaje -->
+        <section class="tarjeta" aria-labelledby="titulo-ia-pro">
+          <span class="etiqueta-ia">Sugerido por IA</span>
+          <h2 id="titulo-ia-pro" class="tarjeta__titulo">Sector: Gestión de producto · 82 %</h2>
+          <div class="enlaces-secundarios">
+            <a href="#por-que" class="enlace-texto">¿Por qué?</a>
+            <a href="#ajustar-criterios" class="enlace-texto">Ajustar mis criterios</a>
+          </div>
+          <button type="button" class="btn-accion">POSTULAR</button>
+        </section>
+      </main>
+
+      <!-- Menú inferior de 3 ítems -->
+      <footer class="pie-nav">
+        <nav class="menu-inferior menu-inferior--3" aria-label="Navegación principal profesionales">
+          <button type="button" class="menu-item" data-ir="pantalla-estudiantes">
+            <span class="menu-item__icono" aria-hidden="true">🔍</span>
+            <span>Explorar</span>
+          </button>
+          <button type="button" class="menu-item menu-item--activo" data-ir="pantalla-profesionales" aria-current="page">
+            <span class="menu-item__icono" aria-hidden="true">📑</span>
+            <span>Comparar</span>
+          </button>
+          <button type="button" class="menu-item" data-ir="pantalla-accesible">
+            <span class="menu-item__icono" aria-hidden="true">♿</span>
+            <span>Accesible</span>
+          </button>
+        </nav>
+      </footer>
+    </div>
+
+    <!-- =====================================================
+         PANTALLA 3: ACCESIBLE (MI POSTULACIÓN)
+         ===================================================== -->
+    <div id="pantalla-accesible" class="pantalla" role="region" aria-label="Vista accesible de mi postulación" hidden>
+      
+      <!-- Barra superior de accesibilidad: A / A+ / A++ y Alto contraste -->
+      <header class="encabezado encabezado--accesible">
+        <div class="controles-texto" role="group" aria-label="Tamaño de texto">
+          <button type="button" class="btn-control btn-control--activo" data-tamano="normal" aria-pressed="true">A</button>
+          <button type="button" class="btn-control" data-tamano="grande" aria-pressed="false">A+</button>
+          <button type="button" class="btn-control" data-tamano="muy-grande" aria-pressed="false">A++</button>
+        </div>
+        <button type="button" id="btn-contraste" class="btn-control" aria-pressed="false">Alto contraste</button>
+      </header>
+
+      <main class="contenido" id="contenido-accesible">
+        <h1 class="titulo-pantalla">Mi postulación</h1>
+
+        <!-- Botón de lectura en voz alta -->
+        <button type="button" id="btn-escuchar" class="btn-escuchar">
+          <img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F4C54' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7'/%3E%3Cpath d='M19 5a9 9 0 0 1 0 14'/%3E%3C/svg%3E"
+            alt="Ícono de altavoz"
+            class="icono-img"
+            width="22"
+            height="22">
+          <span>Escuchar esta pantalla</span>
+        </button>
+
+        <!-- Línea de tiempo del estado de la postulación -->
+        <section class="seccion" aria-labelledby="titulo-estado">
+          <h2 id="titulo-estado" class="solo-lector">Estado de tu postulación</h2>
+          <ol class="linea-tiempo">
+            <li class="paso paso--completado">
+              <span class="paso__punto" aria-hidden="true"></span>
+              <div class="paso__info">
+                <strong>Enviada</strong>
+                <span class="paso__detalle">Hoy 10:30</span>
+              </div>
+            </li>
+            <li class="paso paso--actual" aria-current="step">
+              <span class="paso__punto" aria-hidden="true"></span>
+              <div class="paso__info">
+                <strong>En revisión</strong>
+                <span class="paso__etiqueta">← estás aquí</span>
+              </div>
+            </li>
+            <li class="paso">
+              <span class="paso__punto" aria-hidden="true"></span>
+              <div class="paso__info">
+                <strong>Entrevista</strong>
+              </div>
+            </li>
+            <li class="paso">
+              <span class="paso__punto" aria-hidden="true"></span>
+              <div class="paso__info">
+                <strong>Resultado</strong>
+              </div>
+            </li>
+          </ol>
+
+          <p class="aviso-estado">
+            Tu postulación está en revisión. Te avisaremos en 5 días.
+          </p>
+        </section>
+
+        <!-- Glosario con ejemplo -->
+        <section class="tarjeta tarjeta--glosario" aria-labelledby="titulo-glosario">
+          <h2 id="titulo-glosario" class="subtitulo">Glosario: ¿Qué significa "En revisión"?</h2>
+          <p>Significa que la empresa ya recibió tus datos y los está leyendo.</p>
+          <p><strong>Ejemplo:</strong> El área de selección revisa tu perfil durante 5 días antes de llamarte a una entrevista.</p>
+        </section>
+
+        <!-- Un botón principal grande -->
+        <button type="button" class="btn-accion btn-accion--grande" data-ir="pantalla-estudiantes">
+          VER OTRAS OFERTAS
+        </button>
+      </main>
+
+      <!-- Menú inferior de 3 ítems -->
+      <footer class="pie-nav">
+        <nav class="menu-inferior menu-inferior--3" aria-label="Navegación principal vista accesible">
+          <button type="button" class="menu-item" data-ir="pantalla-estudiantes">
+            <span class="menu-item__icono" aria-hidden="true">🔍</span>
+            <span>Buscar</span>
+          </button>
+          <button type="button" class="menu-item" data-ir="pantalla-profesionales">
+            <span class="menu-item__icono" aria-hidden="true">📑</span>
+            <span>Comparar</span>
+          </button>
+          <button type="button" class="menu-item menu-item--activo" data-ir="pantalla-accesible" aria-current="page">
+            <span class="menu-item__icono" aria-hidden="true">📋</span>
+            <span>Mi estado</span>
+          </button>
+        </nav>
+      </footer>
+    </div>
+
+  </div>
+
+  <!-- JavaScript mínimo: navegación entre pantallas, tamaño de texto, alto contraste y lectura -->
+  <script>
+    const pantallas = document.querySelectorAll('.pantalla');
+    const botonesNav = document.querySelectorAll('[data-ir]');
+    const botonesTamano = document.querySelectorAll('[data-tamano]');
+    const btnContraste = document.getElementById('btn-contraste');
+    const btnEscuchar = document.getElementById('btn-escuchar');
+
+    // Cambiar entre las 3 pantallas
+    botonesNav.forEach((boton) => {
+      boton.addEventListener('click', () => {
+        const destino = boton.getAttribute('data-ir');
+        pantallas.forEach((p) => {
+          const esDestino = p.id === destino;
+          p.hidden = !esDestino;
+          p.classList.toggle('pantalla--activa', esDestino);
+        });
+        window.scrollTo(0, 0);
+      });
+    });
+
+    // Control de tamaño de texto (A / A+ / A++)
+    botonesTamano.forEach((boton) => {
+      boton.addEventListener('click', () => {
+        const tamano = boton.getAttribute('data-tamano');
+        document.documentElement.setAttribute('data-texto', tamano);
+        botonesTamano.forEach((b) => {
+          const activo = b === boton;
+          b.classList.toggle('btn-control--activo', activo);
+          b.setAttribute('aria-pressed', String(activo));
+        });
+      });
+    });
+
+    // Alternar modo alto contraste
+    btnContraste.addEventListener('click', () => {
+      const activo = document.body.classList.toggle('alto-contraste');
+      btnContraste.classList.toggle('btn-control--activo', activo);
+      btnContraste.setAttribute('aria-pressed', String(activo));
+    });
+
+    // Lectura en voz alta de la pantalla accesible
+    btnEscuchar.addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const texto = document.getElementById('contenido-accesible').innerText;
+      const lectura = new SpeechSynthesisUtterance(texto);
+      lectura.lang = 'es-PE';
+      window.speechSynthesis.speak(lectura);
+    });
+  </script>
+</body>
+</html>
